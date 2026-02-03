@@ -13,6 +13,7 @@
   "dependencies": {
     "@react-email/components": "^1.0.6",
     "@stripe/stripe-js": "^8.7.0",
+    "@vercel/og": "^0.8.6",
     "drizzle-orm": "^0.45.1",
     "mysql2": "^3.16.2",
     "nanoid": "^5.1.6",
@@ -21,6 +22,7 @@
     "react-dom": "19.2.3",
     "resend": "^6.9.1",
     "stripe": "^20.3.0",
+    "swr": "^2.4.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {

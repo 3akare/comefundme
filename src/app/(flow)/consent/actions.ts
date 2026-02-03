@@ -9,10 +9,15 @@ import { nanoid } from 'nanoid';
 import { z } from 'zod';
 import { eq } from 'drizzle-orm';
 
+const MAX_AMOUNT = 10000; // $10,000 limit
+
 const schemaStep1 = z.object({
-    amount: z.coerce.number().min(1, "Amount must be at least 1"),
+    amount: z.coerce.number()
+        .min(1, "Amount must be at least 1")
+        .max(MAX_AMOUNT, `Amount cannot exceed ${MAX_AMOUNT}`),
     currency: z.enum(['USD', 'NGN', 'EUR', 'GBP']),
     agreed: z.string().refine(val => val === 'on', { message: "You must accept the terms" }),
+    age_gate: z.string().refine(val => val === 'on', { message: "You must be 18+" }),
 });
 
 export async function submitConsentStep1(formData: FormData) {

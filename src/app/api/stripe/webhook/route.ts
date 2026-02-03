@@ -73,16 +73,13 @@ export async function POST(req: NextRequest) {
                 const formattedAmount = formatter.format(amount / 100);
 
                 if (email) {
-                    await resend.emails.send({
-                        from: process.env.EMAIL_FROM || 'ComeFundMe <no-reply@comefundme.com>',
-                        to: email,
-                        subject: 'Receipt: Use this to brag',
-                        react: ReceiptEmail({
-                            amount: formattedAmount,
-                            date: new Date().toLocaleDateString(),
-                            shareUrl
-                        }),
-                    });
+                    if (email) {
+                        try {
+                            await sendReceiptEmail(email, formattedAmount, shareUrl);
+                        } catch (error) {
+                            console.error('Error sending receipt email:', error);
+                        }
+                    }
                 }
             }
         }

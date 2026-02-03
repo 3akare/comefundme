@@ -7,4 +7,6 @@ if (!process.env.DATABASE_URL) {
 
 const pool = mysql.createPool(process.env.DATABASE_URL);
 
-export const db = drizzle(pool);
+import * as schema from './schema';
+
+export const db = drizzle(pool, { schema, mode: 'default' });
