@@ -1,0 +1,62 @@
+'use server';
+
+import { db } from '@/db/client';
+import { consents } from '@/db/schema';
+import { setSession } from '@/lib/session';
+import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
+import { nanoid } from 'nanoid';
+import { z } from 'zod';
+
+const schemaStep1 = z.object({
+    amount: z.coerce.number().min(1, "Amount must be at least 1"),
+    currency: z.enum(['USD', 'NGN', 'EUR', 'GBP']),
+    agreed: z.string().refine(val => val === 'on', { message: "You must accept the terms" }),
+});
+
+export async function submitConsentStep1(formData: FormData) {
+    const rawData = {
+        amount: formData.get('amount'),
+        currency: formData.get('currency'),
+        agreed: formData.get('agreed'),
+    };
+
+    const validation = schemaStep1.safeParse(rawData);
+
+    if (!validation.success) {
+        // In a real app, return errors to form.
+        // For simplicity here, we'll just throw or let it fail.
+        console.error(validation.error);
+        throw new Error("Validation failed");
+    }
+
+    const { amount, currency } = validation.data;
+
+    // Minor units conversion (simplified)
+    // Assuming inputs are "major" units like 10.50 -> 1050
+    const amountMinor = Math.round(amount * 100);
+
+    const consentId = nanoid();
+    const headersList = await headers();
+    const ip = headersList.get('x-forwarded-for') || 'unknown';
+    const userAgent = headersList.get('user-agent') || 'unknown';
+
+    await db.insert(consents).values({
+        id: consentId,
+        createdAt: Math.floor(Date.now() / 1000),
+        ip,
+        userAgent,
+        stage1Accepted: 1,
+        stage2Accepted: 0,
+        stage3Accepted: 0,
+        disclosureVersion: 'v1',
+    });
+
+    await setSession({
+        consentId,
+        amount: amountMinor,
+        currency,
+    });
+
+    redirect('/consent/2');
+}
