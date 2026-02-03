@@ -2,11 +2,12 @@
 
 import { db } from '@/db/client';
 import { consents } from '@/db/schema';
-import { setSession } from '@/lib/session';
+import { setSession, getSession } from '@/lib/session';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import { nanoid } from 'nanoid';
 import { z } from 'zod';
+import { eq } from 'drizzle-orm';
 
 const schemaStep1 = z.object({
     amount: z.coerce.number().min(1, "Amount must be at least 1"),
@@ -59,4 +60,35 @@ export async function submitConsentStep1(formData: FormData) {
     });
 
     redirect('/consent/2');
+}
+
+export async function submitConsentStep2() {
+    const session = await getSession();
+    if (!session?.consentId) {
+        redirect('/');
+    }
+
+    await db.update(consents)
+        .set({ stage2Accepted: 1 })
+        .where(eq(consents.id, session.consentId));
+
+    redirect('/consent/3');
+}
+
+export async function submitConsentStep3(formData: FormData) {
+    const rawAgreed = formData.get('agreed');
+    if (rawAgreed !== 'on') {
+        throw new Error("You must agree to the terms.");
+    }
+
+    const session = await getSession();
+    if (!session?.consentId) {
+        redirect('/');
+    }
+
+    await db.update(consents)
+        .set({ stage3Accepted: 1 })
+        .where(eq(consents.id, session.consentId));
+
+    redirect('/checkout');
 }
