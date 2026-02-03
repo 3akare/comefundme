@@ -26,41 +26,45 @@ export default function ReceiptEmail({
     return (
         <Html>
             <Head />
-            <Preview>Receipt for your voluntary payment to ComeFundMe</Preview>
+            <Preview>You just ComeFundMe’d yourself.</Preview>
             <Body style={{ backgroundColor: '#ffffff', fontFamily: 'sans-serif' }}>
                 <Container style={{ margin: '0 auto', padding: '20px 0 48px', maxWidth: '560px' }}>
-                    <Heading style={{ fontSize: '24px', letterSpacing: '-0.5px', lineHeight: '1.3', fontWeight: '400', color: '#484848', padding: '17px 0 0' }}>
-                        Receipt from ComeFundMe
+                    <Heading style={{ fontSize: '32px', letterSpacing: '-0.5px', lineHeight: '1.2', fontWeight: '800', color: '#111', padding: '17px 0 0', textAlign: 'center' }}>
+                        You just ComeFundMe’d yourself.
                     </Heading>
 
-                    <Section style={{ padding: '24px', border: 'solid 1px #dedede', borderRadius: '5px', textAlign: 'center' }}>
-                        <Text style={{ margin: '0 0 10px 0', textAlign: 'left' }}>
-                            Hello,
+                    <Section style={{ padding: '24px', border: 'solid 1px #dedede', borderRadius: '12px', textAlign: 'center', marginTop: '32px' }}>
+                        <Text style={{ margin: '0 0 10px 0', fontSize: '18px', color: '#555' }}>
+                            Payment Confirmed
                         </Text>
-                        <Text style={{ margin: '0 0 10px 0', textAlign: 'left' }}>
-                            We received your payment of <strong>{amount}</strong> on {date}.
-                        </Text>
-                        <Text style={{ margin: '0 0 10px 0', textAlign: 'left', color: 'red', fontWeight: 'bold' }}>
-                            As agreed, this transaction is non-refundable.
+                        <Heading as="h2" style={{ margin: '0 0 20px 0', fontSize: '48px', fontWeight: '900', color: '#000' }}>
+                            {amount}
+                        </Heading>
+                        <Text style={{ margin: '0 0 20px 0', fontSize: '14px', color: '#888' }}>
+                            {date}
                         </Text>
 
                         <Hr style={{ borderColor: '#dddddd', marginTop: '20px', marginBottom: '20px' }} />
 
-                        <Text style={{ margin: '0 0 10px 0', textAlign: 'left' }}>
-                            You've proven your point. Now prove it to others.
-                        </Text>
-
                         <Link
                             href={shareUrl}
-                            style={{ backgroundColor: '#000000', borderRadius: '5px', color: '#ffffff', fontSize: '16px', fontWeight: 'bold', textDecoration: 'none', textAlign: 'center', display: 'block', width: '100%', padding: '10px' }}
+                            style={{ backgroundColor: '#000000', borderRadius: '8px', color: '#ffffff', fontSize: '18px', fontWeight: 'bold', textDecoration: 'none', textAlign: 'center', display: 'block', width: '100%', padding: '16px 0' }}
                         >
-                            View Your Badge of Honor
+                            Share your shame/pride
                         </Link>
                     </Section>
 
-                    <Text style={{ textAlign: 'center', color: '#706a7b', fontSize: '12px', marginTop: '20px' }}>
-                        © {new Date().getFullYear()} ComeFundMe. This is a satire project.
-                    </Text>
+                    <Section style={{ marginTop: '32px', textAlign: 'center', color: '#888', fontSize: '12px' }}>
+                        <Text style={{ margin: '4px 0' }}>
+                            This is a voluntary, non-refundable payment.
+                        </Text>
+                        <Text style={{ margin: '4px 0' }}>
+                            This project is for entertainment/satire purposes only.
+                        </Text>
+                        <Text style={{ margin: '16px 0 0 0' }}>
+                            © {new Date().getFullYear()} ComeFundMe.
+                        </Text>
+                    </Section>
                 </Container>
             </Body>
         </Html>

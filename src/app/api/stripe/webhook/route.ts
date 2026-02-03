@@ -3,12 +3,11 @@ import { stripe } from '@/lib/stripe';
 import { db } from '@/db/client';
 import { payments, shares } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import { Resend } from 'resend';
-import ReceiptEmail from '@/emails/receipt';
+import { sendReceiptEmail } from '@/lib/email';
 import { nanoid } from 'nanoid';
 import Stripe from 'stripe';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+
 
 export async function POST(req: NextRequest) {
     const body = await req.text();
