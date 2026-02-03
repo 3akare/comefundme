@@ -6,14 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push"
   },
   "dependencies": {
-    "@libsql/client": "^0.17.0",
     "@react-email/components": "^1.0.6",
     "@stripe/stripe-js": "^8.7.0",
-    "better-sqlite3": "^12.6.2",
     "drizzle-orm": "^0.45.1",
+    "mysql2": "^3.16.2",
     "nanoid": "^5.1.6",
     "next": "16.1.6",
     "react": "19.2.3",
