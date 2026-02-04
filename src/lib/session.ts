@@ -36,3 +36,8 @@ export async function getSession(): Promise<SessionData | null> {
         return null;
     }
 }
+
+export async function destroySession() {
+    const cookieStore = await cookies();
+    cookieStore.delete(COOKIE_NAME);
+}

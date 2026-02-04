@@ -30,3 +30,9 @@ export const shares = mysqlTable('shares', {
     createdAt: int('created_at').notNull(),
 });
 
+export const rateLimits = mysqlTable('rate_limits', {
+    key: varchar('key', { length: 255 }).primaryKey(), // ip:action
+    count: int('count').notNull(),
+    lastRequest: int('last_request').notNull(), // unix timestamp
+});
+

@@ -1,0 +1,13 @@
+services:
+  mysql-db:
+    image: mysql:8.0.19
+    container_name: comefundme-db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: comefundme
+    ports:
+      - "3306:3306"
+    volumes:
+      - comefundme_data:/var/lib/mysql
+volumes:
+  comefundme_data:

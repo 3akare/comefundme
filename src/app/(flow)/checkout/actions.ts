@@ -7,6 +7,8 @@ import { db } from '@/db/client';
 import { payments } from '@/db/schema';
 import { nanoid } from 'nanoid';
 import { eq } from 'drizzle-orm';
+import { checkRateLimit } from '@/lib/rate-limit';
+import { headers } from 'next/headers';
 
 export async function createStripeCheckoutSession() {
     const session = await getSession();
@@ -15,16 +17,18 @@ export async function createStripeCheckoutSession() {
         redirect('/');
     }
 
-    // Rate Limiting (Simple IP check)
-    // In a real app, use Redis or a proper rate limiter.
-    // Here we just check if this specific consent has been used to create a session recently?
-    // Or we simply don't implement strict IP rate limiting in this MVP without Redis/DB-IP-tracking beyond what we have.
-    // The prompt asked for "basic IP limit".
-    // We can rely on Stripe's own rate limits or just a simple in-memory check if this was a long-running server (it's serverless/edge mostly).
-    // Let's settle for checking the database for recent "created" payments from this consent ID as a proxy, 
-    // assuming 1 consent = 1 user session.
+    // Rate Limiting (Database-backed)
+    const headersList = await headers();
+    const ip = headersList.get('x-forwarded-for') || 'unknown';
 
-    // Actually, checking payments count for this consent is a good proxy.
+    try {
+        // 5 checkout attempts per hour per IP
+        await checkRateLimit(ip, 'checkout_init', 5, 3600);
+    } catch (error: any) {
+        throw new Error(error.message);
+    }
+
+    // Also check attempts for this specific consent ID (existing logic)
     const attemptCount = await db.query.payments.findMany({
         where: eq(payments.consentId, session.consentId)
     });

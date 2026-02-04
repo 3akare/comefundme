@@ -8,6 +8,7 @@ import { headers } from 'next/headers';
 import { nanoid } from 'nanoid';
 import { z } from 'zod';
 import { eq } from 'drizzle-orm';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 const MAX_AMOUNT = 10000; // $10,000 limit
 
@@ -25,6 +26,7 @@ export async function submitConsentStep1(formData: FormData) {
         amount: formData.get('amount'),
         currency: formData.get('currency'),
         agreed: formData.get('agreed'),
+        age_gate: formData.get('age_gate'),
     };
 
     const validation = schemaStep1.safeParse(rawData);
@@ -46,6 +48,13 @@ export async function submitConsentStep1(formData: FormData) {
     const headersList = await headers();
     const ip = headersList.get('x-forwarded-for') || 'unknown';
     const userAgent = headersList.get('user-agent') || 'unknown';
+
+    // Rate Limit: 10 consents per hour per IP
+    try {
+        await checkRateLimit(ip, 'consent_step1', 10, 3600);
+    } catch (error: any) {
+        throw new Error(error.message);
+    }
 
     await db.insert(consents).values({
         id: consentId,

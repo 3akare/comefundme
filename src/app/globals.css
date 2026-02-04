@@ -1,1 +1,26 @@
-@import "tailwindcss";
+/* Brutalist Reset */
+html,
+body {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 8px;
+}
+
+a {
+    color: #0000EE;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #551A8B;
+}
+
+a:active {
+    color: #FF0000;
+}
+
+button {
+    appearance: auto;
+    margin: 4px;
+}
