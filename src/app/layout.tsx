@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "A satire project.",
 };
 
+import { DisclosureBar } from "@/components/DisclosureBar";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -13,7 +15,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <body className="antialiased pt-12">
+        <DisclosureBar />
         {children}
       </body>
     </html>
