@@ -1,4 +1,14 @@
+/**
+ * Database Schema
+ * Drizzle ORM table definitions for MySQL.
+ */
+
 import { mysqlTable, varchar, int, text, mysqlEnum, bigint } from 'drizzle-orm/mysql-core';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Consents Table
+// Tracks user consent through the multi-step flow.
+// ─────────────────────────────────────────────────────────────────────────────
 
 export const consents = mysqlTable('consents', {
     id: varchar('id', { length: 255 }).primaryKey(),
@@ -11,16 +21,26 @@ export const consents = mysqlTable('consents', {
     disclosureVersion: varchar('disclosure_version', { length: 50 }).notNull(),
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Payments Table
+// Records all payment attempts and their status.
+// ─────────────────────────────────────────────────────────────────────────────
+
 export const payments = mysqlTable('payments', {
     id: varchar('id', { length: 255 }).primaryKey(),
     consentId: varchar('consent_id', { length: 255 }).notNull(),
-    amount: bigint('amount', { mode: 'number' }).notNull(), // minor units
-    currency: varchar('currency', { length: 3 }).notNull(),
+    amount: bigint('amount', { mode: 'number' }).notNull(),    // Minor units (cents)
+    currency: varchar('currency', { length: 3 }).notNull(),    // ISO 4217
     stripeSessionId: varchar('stripe_session_id', { length: 255 }).unique().notNull(),
     status: mysqlEnum('status', ['created', 'paid', 'failed']).notNull(),
     customerEmail: varchar('customer_email', { length: 255 }),
     createdAt: int('created_at').notNull(),
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shares Table
+// Public share links for successful payments.
+// ─────────────────────────────────────────────────────────────────────────────
 
 export const shares = mysqlTable('shares', {
     slug: varchar('slug', { length: 255 }).primaryKey(),
@@ -30,9 +50,13 @@ export const shares = mysqlTable('shares', {
     createdAt: int('created_at').notNull(),
 });
 
-export const rateLimits = mysqlTable('rate_limits', {
-    key: varchar('key', { length: 255 }).primaryKey(), // ip:action
-    count: int('count').notNull(),
-    lastRequest: int('last_request').notNull(), // unix timestamp
-});
+// ─────────────────────────────────────────────────────────────────────────────
+// Rate Limits Table
+// Tracks request counts for abuse prevention.
+// ─────────────────────────────────────────────────────────────────────────────
 
+export const rateLimits = mysqlTable('rate_limits', {
+    key: varchar('key', { length: 255 }).primaryKey(),  // Format: "ip:action"
+    count: int('count').notNull(),
+    lastRequest: int('last_request').notNull(),         // Unix timestamp
+});

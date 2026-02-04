@@ -3,12 +3,11 @@
 import { useTransition } from 'react';
 import { submitConsentStep1 } from '../actions';
 
-export default function ConsentStep1() {
+export default function ConsentStep1Page() {
     const [isPending, startTransition] = useTransition();
 
-    async function handleSubmit(formData: FormData) {
+    function handleSubmit(formData: FormData) {
         startTransition(async () => {
-            // @ts-ignore
             const result = await submitConsentStep1(null, formData);
             if (result?.error) {
                 alert(result.error);
@@ -40,7 +39,6 @@ export default function ConsentStep1() {
                             placeholder="0"
                         />
                     </div>
-
                     <div>
                         <input
                             type="checkbox"
@@ -48,7 +46,9 @@ export default function ConsentStep1() {
                             name="agreed"
                             required
                         />
-                        <label htmlFor="agreed">I understand this is satire. I am voluntarily sending money for no product, purely for the flex.</label>
+                        <label htmlFor="agreed">
+                            I understand this is satire. I am voluntarily sending money for no product, purely for the flex.
+                        </label>
 
                         <input
                             type="checkbox"
@@ -56,11 +56,13 @@ export default function ConsentStep1() {
                             name="age_gate"
                             required
                         />
-                        <label htmlFor="age_gate">I confirm that I am 18+.</label>
+                        <label htmlFor="age_gate">
+                            I confirm that I am 18+.
+                        </label>
                     </div>
 
                     <button type="submit" disabled={isPending}>
-                        {isPending ? "Validating..." : "Continue"}
+                        {isPending ? 'Validating...' : 'Continue'}
                     </button>
                 </form>
             </div>

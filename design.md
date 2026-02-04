@@ -63,7 +63,7 @@ Accessibility implication: **use white text on the blue**, not ink text (ink-on-
 * **Primary:** modern grotesk / geometric **sans-serif** (high x-height, heavy headings)
 
   * Suggested stack: `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif`
-* **Serif:** not used in the screenshot’s core UI
+* **Serif:** not used in the screenshot's core UI
 * **Mono:** not used (reserve for code snippets only)
 
 ### Weights (inferred)
