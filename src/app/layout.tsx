@@ -7,6 +7,7 @@ export const metadata: Metadata = {
 };
 
 import { DisclosureBar } from "@/components/DisclosureBar";
+import { Footer } from "@/components/Footer";
 
 export default function RootLayout({
   children,
@@ -15,9 +16,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased pt-12">
+      <body>
         <DisclosureBar />
-        {children}
+        <main>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

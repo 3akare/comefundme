@@ -8,8 +8,9 @@ import {
     Text,
     Link,
     Hr,
+    Section,
+    Img,
 } from '@react-email/components';
-import * as React from 'react';
 
 interface ReceiptEmailProps {
     amount: string;
@@ -25,32 +26,33 @@ export default function ReceiptEmail({
     return (
         <Html>
             <Head />
-            <Preview>You just ComeFundMe’d yourself.</Preview>
+            <Preview>You just ComeFundMe'd yourself.</Preview>
             <Body>
                 <Container>
-                    <Heading>
-                        You just ComeFundMe’d yourself.
-                    </Heading>
-
-                    <div>
+                    <Section>
+                        <Heading>
+                            ComeFundMe
+                        </Heading>
                         <Text>
-                            Payment Confirmed
+                            You just ComeFundMe'd yourself.
                         </Text>
+                    </Section>
+
+                    <Section>
+                        <Text>Payment Confirmed</Text>
                         <Heading as="h2">
                             {amount}
                         </Heading>
                         <Text>
                             {date}
                         </Text>
-
                         <Hr />
-
                         <Link href={shareUrl}>
                             Share your shame/pride
                         </Link>
-                    </div>
+                    </Section>
 
-                    <div>
+                    <Section>
                         <Text>
                             This is a voluntary, non-refundable payment.
                         </Text>
@@ -60,7 +62,7 @@ export default function ReceiptEmail({
                         <Text>
                             © {new Date().getFullYear()} ComeFundMe.
                         </Text>
-                    </div>
+                    </Section>
                 </Container>
             </Body>
         </Html>

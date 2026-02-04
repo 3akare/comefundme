@@ -1,46 +1,20 @@
 export default function TermsPage() {
     return (
-        <div className="max-w-3xl mx-auto p-8 prose dark:prose-invert">
-            <h1>Terms of Service</h1>
-            <p className="text-sm text-gray-500">Effective Date: {new Date().getFullYear()}-01-01</p>
+        <section>
+            <h3>1. Agreement to Terms</h3>
+            <p>By accessing our website, you agree to be bound by these Terms of Service and to comply with all applicable laws and regulations. If you do not agree with these terms, you are prohibited from using or accessing this site.</p>
 
-            <h2>1. Introduction</h2>
-            <p>
-                By accessing ComeFundMe, you agree to these Terms. If you do not agree, do not use this site and certainly do not send us money.
-            </p>
+            <h3>2. Nature of Service</h3>
+            <p><strong>ComeFundMe</strong> is a satirical art project ("The Project"). The Project allows users to transfer monetary funds ("Donations") to the creators with the explicit understanding that <strong>no goods, services, products, equity, or future consideration</strong> will be provided in return.</p>
 
-            <h2>2. Nature of Service</h2>
-            <p>
-                <strong>THIS IS SATIRE.</strong> You acknowledge that you are sending money voluntarily for no goods, no services, no equity, and no promise of future value. You are paying for the "experience" of wasting money.
-            </p>
+            <h3>3. No Refunds</h3>
+            <p>All payments made to The Project are final and non-refundable. By initiating a transaction, you acknowledge that you are satisfied with the description of "Nothing" as the product and waive any right to chargebacks or dispute resolution based on "Item Not Received" claims.</p>
 
-            <h2>3. No Refunds</h2>
-            <p>
-                All payments are final. You waive any right to chargebacks or refunds. We have multiple confirmation steps to ensure you know exactly what you are doing.
-            </p>
+            <h3>4. User Conduct</h3>
+            <p>You agree not to use the website for money laundering, fraud, or any illegal activities. We reserve the right to report suspicious transactions to relevant authorities.</p>
 
-            <h2>4. User Conduct</h2>
-            <p>
-                You represent that you are of legal age and using your own funds. You agree not to use this site for money laundering or any illegal purpose.
-            </p>
-
-            <h2>5. No Financial Advice</h2>
-            <p>
-                Nothing on this site constitutes financial advice. In fact, it is financial anti-advice.
-            </p>
-
-            <h2>6. Arbitration & Class Action Waiver</h2>
-            <p>
-                <strong>AGREEMENT TO ARBITRATE:</strong> Any dispute arising from these Terms or your use of the Service will be resolved by binding arbitration, rather than in court.
-            </p>
-            <p>
-                <strong>CLASS ACTION WAIVER:</strong> You agree that any claim you may have against us must be brought individually and you shall not join such claim with claims of any other person or entity or bring, join, or participate in a class action lawsuit, collective or representative proceeding, or arbitration.
-            </p>
-
-            <h2>7. Limitation of Liability</h2>
-            <p>
-                To the fullest extent permitted by law, ComeFundMe shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues.
-            </p>
-        </div>
+            <h3>5. Disclaimer</h3>
+            <p>The materials on this website are provided on an 'as is' basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability.</p>
+        </section>
     );
 }

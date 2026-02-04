@@ -1,7 +1,4 @@
-import React from 'react';
 import Link from 'next/link';
-
-import { Footer } from '@/components/Footer';
 
 export default function FlowLayout({
     children,
@@ -9,19 +6,15 @@ export default function FlowLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="min-h-screen flex flex-col relative">
-
-            <header className="absolute top-12 right-4 z-40">
-                <Link href="/" className="text-sm font-medium text-gray-500 hover:text-gray-900 bg-white/80 px-3 py-1 rounded-full border shadow-sm backdrop-blur-sm">
-                    Exit ✕
+        <div>
+            <header>
+                <Link href="/">
+                    Exit
                 </Link>
             </header>
-
-            <main className="flex-grow flex flex-col">
+            <main>
                 {children}
             </main>
-
-            <Footer />
         </div>
     );
 }

@@ -9,7 +9,6 @@ export default async function ConsentStep2Page() {
     const session = await getSession();
     if (!session?.consentId) redirect('/consent/1');
 
-    // Validate Stage 1 was completed
     const consent = await db.query.consents.findFirst({
         where: eq(consents.id, session.consentId)
     });

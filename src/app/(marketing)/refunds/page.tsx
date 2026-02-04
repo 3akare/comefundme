@@ -1,29 +1,19 @@
-import Link from 'next/link';
-
 export default function RefundsPage() {
     return (
-        <div className="max-w-xl mx-auto p-8 text-center min-h-[60vh] flex flex-col items-center justify-center">
-            <h1 className="text-4xl font-black mb-6 text-red-600">No Refunds</h1>
-
-            <p className="text-xl mb-8">
-                We were very clear about this.
-            </p>
-
-            <div className="text-left bg-gray-50 dark:bg-zinc-900 p-6 rounded-lg border border-gray-200 dark:border-zinc-700 mb-8 max-w-md">
-                <p className="mb-4">
-                    <strong>Policy:</strong> All payments are final and non-refundable.
-                </p>
-                <p className="mb-4">
-                    <strong>Disputes:</strong> By using this service, you agreed to our Terms of Service and acknowledged multiple warnings that this transaction is for entertainment only.
-                </p>
-                <p>
-                    Any chargeback attempts will be contested with the full evidence of your digital consent and IP logs.
-                </p>
+        <section>
+            <div>
+                <p>Strict No-Refund Policy</p>
+                <p>Please read carefully before proceeding.</p>
             </div>
 
-            <Link href="/" className="text-blue-600 hover:underline">
-                Return Home
-            </Link>
-        </div>
-    );
+            <h3>1. Policy Statement</h3>
+            <p>Due to the nature of this project as a voluntary transfer of funds for satirical purposes, <strong>we do not offer refunds</strong> under any circumstances, except where required by applicable consumer protection laws that cannot be waived.</p>
+
+            <h3>2. Chargebacks</h3>
+            <p>Unjustified chargebacks or disputes filed with your bank will be contested with evidence of your consent to these terms. We retain logs of your agreement to the "No Refund" waivers presented during the checkout flow.</p>
+
+            <h3>3. Accidental Transactions</h3>
+            <p>If you believe a technical error caused an incorrect transaction amount (e.g., system processing error), please contact Stripe support immediately. Transactions made in error by the user (e.g., typo in amount) are not covered.</p>
+        </section>
+    )
 }

@@ -21,7 +21,12 @@ const schemaStep1 = z.object({
     age_gate: z.string().refine(val => val === 'on', { message: "You must be 18+" }),
 });
 
-export async function submitConsentStep1(formData: FormData) {
+// Helper to handle rate limit errors specifically
+function isRateLimitError(error: any) {
+    return error.message && (error.message.includes("Rate limit") || error.message.includes("Too many requests"));
+}
+
+export async function submitConsentStep1(prevState: any, formData: FormData) {
     const rawData = {
         amount: formData.get('amount'),
         currency: formData.get('currency'),
@@ -32,16 +37,10 @@ export async function submitConsentStep1(formData: FormData) {
     const validation = schemaStep1.safeParse(rawData);
 
     if (!validation.success) {
-        // In a real app, return errors to form.
-        // For simplicity here, we'll just throw or let it fail.
-        console.error(validation.error);
-        throw new Error("Validation failed");
+        return { error: validation.error.errors[0].message };
     }
 
     const { amount, currency } = validation.data;
-
-    // Minor units conversion (simplified)
-    // Assuming inputs are "major" units like 10.50 -> 1050
     const amountMinor = Math.round(amount * 100);
 
     const consentId = nanoid();
@@ -49,29 +48,35 @@ export async function submitConsentStep1(formData: FormData) {
     const ip = headersList.get('x-forwarded-for') || 'unknown';
     const userAgent = headersList.get('user-agent') || 'unknown';
 
-    // Rate Limit: 10 consents per hour per IP
     try {
         await checkRateLimit(ip, 'consent_step1', 10, 3600);
     } catch (error: any) {
-        throw new Error(error.message);
+        if (isRateLimitError(error)) {
+            return { error: "Hey! That's enough for now, ok?" };
+        }
+        return { error: error.message || "Something went wrong" };
     }
 
-    await db.insert(consents).values({
-        id: consentId,
-        createdAt: Math.floor(Date.now() / 1000),
-        ip,
-        userAgent,
-        stage1Accepted: 1,
-        stage2Accepted: 0,
-        stage3Accepted: 0,
-        disclosureVersion: 'v1',
-    });
+    try {
+        await db.insert(consents).values({
+            id: consentId,
+            createdAt: Math.floor(Date.now() / 1000),
+            ip,
+            userAgent,
+            stage1Accepted: 1,
+            stage2Accepted: 0,
+            stage3Accepted: 0,
+            disclosureVersion: 'v1',
+        });
 
-    await setSession({
-        consentId,
-        amount: amountMinor,
-        currency,
-    });
+        await setSession({
+            consentId,
+            amount: amountMinor,
+            currency,
+        });
+    } catch (e) {
+        return { error: "Failed to save session. Please try again." };
+    }
 
     redirect('/consent/2');
 }
@@ -79,12 +84,16 @@ export async function submitConsentStep1(formData: FormData) {
 export async function submitConsentStep2() {
     const session = await getSession();
     if (!session?.consentId) {
-        redirect('/');
+        return { error: "Session expired. Please start over." };
     }
 
-    await db.update(consents)
-        .set({ stage2Accepted: 1 })
-        .where(eq(consents.id, session.consentId));
+    try {
+        await db.update(consents)
+            .set({ stage2Accepted: 1 })
+            .where(eq(consents.id, session.consentId));
+    } catch (e) {
+        return { error: "Database error. Please try again." };
+    }
 
     redirect('/consent/3');
 }
@@ -92,17 +101,21 @@ export async function submitConsentStep2() {
 export async function submitConsentStep3(formData: FormData) {
     const rawAgreed = formData.get('agreed');
     if (rawAgreed !== 'on') {
-        throw new Error("You must agree to the terms.");
+        return { error: "You must explicitly agree to the terms." };
     }
 
     const session = await getSession();
     if (!session?.consentId) {
-        redirect('/');
+        return { error: "Session expired. Please start over." };
     }
 
-    await db.update(consents)
-        .set({ stage3Accepted: 1 })
-        .where(eq(consents.id, session.consentId));
+    try {
+        await db.update(consents)
+            .set({ stage3Accepted: 1 })
+            .where(eq(consents.id, session.consentId));
+    } catch (e) {
+        return { error: "Database error. Please try again." };
+    }
 
     redirect('/checkout');
 }
